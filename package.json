@@ -1,0 +1,20 @@
+{
+  "name": "ie-notes",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@azure/storage-blob": "^12.29.1",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2",
+    "mssql": "^12.1.0",
+    "multer": "^2.0.2"
+  }
+}

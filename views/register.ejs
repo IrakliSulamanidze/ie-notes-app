@@ -1,0 +1,164 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Register – IE Notes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      /* ---- Reset and Base Styles ---- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Poppins", system-ui, sans-serif;
+        background: linear-gradient(135deg, #2b5876, #4e4376);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        color: #333;
+      }
+
+      /* ---- Card ---- */
+      .register-container {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        padding: 40px 50px;
+        width: 100%;
+        max-width: 420px;
+        text-align: center;
+        animation: fadeIn 0.8s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ---- Title ---- */
+      h1 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: #4e4376;
+        letter-spacing: 0.5px;
+      }
+
+      p.subtitle {
+        font-size: 0.95rem;
+        color: #555;
+        margin-bottom: 20px;
+      }
+
+      /* ---- Error ---- */
+      .error {
+        background: #ffe5e5;
+        color: #d8000c;
+        border: 1px solid #d8000c;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        font-weight: 500;
+      }
+
+      /* ---- Form ---- */
+      form {
+        text-align: left;
+      }
+
+      label {
+        font-weight: 600;
+        font-size: 0.95rem;
+        color: #444;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 6px;
+        margin-bottom: 16px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      input:focus {
+        border-color: #4e4376;
+        box-shadow: 0 0 0 3px rgba(78, 67, 118, 0.2);
+        outline: none;
+      }
+
+      /* ---- Button ---- */
+      button {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #4e4376, #2b5876);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(78, 67, 118, 0.3);
+      }
+
+      /* ---- Footer ---- */
+      .footer {
+        margin-top: 20px;
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      .footer a {
+        color: #4e4376;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .footer a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="register-container">
+      <h1>Register</h1>
+      <p class="subtitle">Use your <strong>@student.ie.edu</strong> email.</p>
+
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+
+      <form method="post" action="/register">
+        <p>
+          <label>Email:</label><br />
+          <input type="email" name="email" required />
+        </p>
+        <p>
+          <label>Password:</label><br />
+          <input type="password" name="password" required />
+        </p>
+        <button type="submit">Create account</button>
+      </form>
+
+      <p class="footer">
+        Already have an account? <a href="/login">Login</a>
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Upload Notes – IE Notes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      /* ---- Reset & Base ---- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Poppins", system-ui, sans-serif;
+        background: linear-gradient(135deg, #2b5876, #4e4376);
+        color: #333;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+      }
+
+      /* ---- Container ---- */
+      .upload-container {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 600px;
+        padding: 40px 50px;
+        animation: fadeIn 0.8s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ---- Header ---- */
+      h1 {
+        font-size: 2rem;
+        color: #4e4376;
+        margin-bottom: 0.25rem;
+      }
+
+      .small {
+        font-size: 0.95rem;
+        color: #555;
+        margin-bottom: 1.5rem;
+      }
+
+      /* ---- Navigation ---- */
+      nav {
+        background: #f8f8ff;
+        border-radius: 10px;
+        padding: 10px 15px;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(78, 67, 118, 0.15);
+      }
+
+      nav a {
+        color: #4e4376;
+        font-weight: 600;
+        text-decoration: none;
+        margin: 0 0.75rem;
+        transition: color 0.2s ease, text-shadow 0.2s ease;
+      }
+
+      nav a:hover {
+        color: #2b5876;
+        text-shadow: 0 0 5px rgba(78, 67, 118, 0.3);
+      }
+
+      hr {
+        border: none;
+        height: 1px;
+        background: linear-gradient(to right, transparent, #ccc, transparent);
+        margin: 1.5rem 0;
+      }
+
+      /* ---- Form ---- */
+      form {
+        margin-top: 1rem;
+      }
+
+      .field {
+        margin-bottom: 1.25rem;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+        color: #444;
+      }
+
+      input[type="text"],
+      select,
+      input[type="file"] {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #4e4376;
+        box-shadow: 0 0 0 3px rgba(78, 67, 118, 0.2);
+        outline: none;
+      }
+
+      /* ---- Button ---- */
+      button {
+        width: 100%;
+        padding: 12px;
+        background: linear-gradient(135deg, #4e4376, #2b5876);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(78, 67, 118, 0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="upload-container">
+      <h1>Upload Notes</h1>
+      <p class="small">
+        You are signed in as <strong><%= email %></strong>
+      </p>
+
+      <nav>
+        <a href="/">Home</a>
+        <a href="/browse">Browse notes</a>
+        <a href="/logout">Sign out</a>
+      </nav>
+
+      <hr />
+
+      <form action="/api/upload" method="post" enctype="multipart/form-data">
+        <div class="field">
+          <label for="subject">Subject</label>
+          <select id="subject" name="subject" required>
+            <option value="math">Math</option>
+            <option value="physics">Physics</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="professor">Professor</label>
+          <select id="professor" name="professor" required>
+            <option value="Alvaro">Alvaro</option>
+            <option value="Montero">Montero</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="title">Title</label>
+          <input
+            id="title"
+            name="title"
+            type="text"
+            placeholder="e.g. Week 3 — Limits"
+          />
+        </div>
+
+        <div class="field">
+          <label for="file">File</label>
+          <input id="file" name="file" type="file" required />
+        </div>
+
+        <button type="submit">Upload</button>
+      </form>
+    </div>
+  </body>
+</html>

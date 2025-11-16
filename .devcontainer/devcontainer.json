@@ -1,0 +1,10 @@
+{
+  "name": "ie-notes dev",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "forwardPorts": [8080],
+  "postCreateCommand": "bash -lc 'if [ -f package.json ]; then npm install; fi'",
+  "remoteEnv": {
+    "ALLOWED_EMAIL_DOMAIN": "student.ie.edu",
+    "LOCAL_DEV": "1"
+  }
+}

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Browse Notes – IE Notes</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      /* ---- Reset & Base ---- */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Poppins", system-ui, sans-serif;
+        background: linear-gradient(135deg, #2b5876, #4e4376);
+        color: #333;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem;
+      }
+
+      /* ---- Container ---- */
+      .browse-container {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        width: 100%;
+        max-width: 900px;
+        padding: 40px 50px;
+        animation: fadeIn 0.8s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ---- Header ---- */
+      h1 {
+        font-size: 2rem;
+        color: #4e4376;
+        margin-bottom: 0.25rem;
+      }
+
+      .small {
+        font-size: 0.95rem;
+        color: #555;
+        margin-bottom: 1.5rem;
+      }
+
+      /* ---- Navigation ---- */
+      nav {
+        background: #f8f8ff;
+        border-radius: 10px;
+        padding: 10px 15px;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(78, 67, 118, 0.15);
+      }
+
+      nav a {
+        color: #4e4376;
+        font-weight: 600;
+        text-decoration: none;
+        margin: 0 0.75rem;
+        transition: color 0.2s ease, text-shadow 0.2s ease;
+      }
+
+      nav a:hover {
+        color: #2b5876;
+        text-shadow: 0 0 5px rgba(78, 67, 118, 0.3);
+      }
+
+      hr {
+        border: none;
+        height: 1px;
+        background: linear-gradient(to right, transparent, #ccc, transparent);
+        margin: 1.5rem 0;
+      }
+
+      /* ---- Filter Form ---- */
+      .filter-form {
+        background: #f8f8ff;
+        border-radius: 10px;
+        padding: 1rem;
+        border: 1px solid #e0dff5;
+        box-shadow: 0 2px 8px rgba(78, 67, 118, 0.1);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .filter-form label {
+        font-weight: 600;
+        color: #4e4376;
+      }
+
+      .filter-form select {
+        padding: 8px 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .filter-form select:focus {
+        border-color: #4e4376;
+        box-shadow: 0 0 0 3px rgba(78, 67, 118, 0.2);
+        outline: none;
+      }
+
+      .filter-form button {
+        background: linear-gradient(135deg, #4e4376, #2b5876);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+
+      .filter-form button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(78, 67, 118, 0.3);
+      }
+
+      /* ---- Empty Messages ---- */
+      .empty {
+        margin-top: 1.5rem;
+        color: #666;
+        font-size: 1rem;
+        text-align: center;
+        background: #f7f6ff;
+        padding: 1rem;
+        border-radius: 10px;
+      }
+
+      /* ---- Table ---- */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1.5rem;
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      th {
+        background: #4e4376;
+        color: #fff;
+        text-align: left;
+        padding: 12px 10px;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      td {
+        background: #fafafa;
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        vertical-align: middle;
+        font-size: 0.95rem;
+      }
+
+      tr:nth-child(even) td {
+        background: #f2f0ff;
+      }
+
+      a {
+        color: #4e4376;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* ---- Rating ---- */
+      .rating-cell {
+        white-space: nowrap;
+      }
+
+      .rate-form {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0;
+      }
+
+      .rate-form select {
+        padding: 4px 6px;
+        border-radius: 6px;
+        font-size: 0.85rem;
+      }
+
+      .rate-form button {
+        background: #4e4376;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        padding: 4px 8px;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      .rate-form button:hover {
+        background: #2b5876;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="browse-container">
+      <h1>Browse Notes</h1>
+      <p class="small">
+        You are signed in as <strong><%= email %></strong>
+      </p>
+
+      <nav>
+        <a href="/">Home</a>
+        <a href="/upload">Upload notes</a>
+        <a href="/logout">Sign out</a>
+      </nav>
+
+      <hr />
+
+      <form class="filter-form" method="get" action="/browse">
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject" required>
+          <option value="">-- choose --</option>
+          <% subjects.forEach(function(s) { %>
+            <option value="<%= s %>" <%= selectedSubject === s ? "selected" : "" %>>
+              <%= s %>
+            </option>
+          <% }); %>
+        </select>
+
+        <label for="professor">Professor</label>
+        <select id="professor" name="professor" required>
+          <option value="">-- choose --</option>
+          <% professors.forEach(function(p) { %>
+            <option value="<%= p %>" <%= selectedProfessor === p ? "selected" : "" %>>
+              <%= p %>
+            </option>
+          <% }); %>
+        </select>
+
+        <button type="submit">Filter</button>
+      </form>
+
+      <% if (!selectedSubject || !selectedProfessor) { %>
+        <p class="empty">
+          Please choose a subject and a professor, then click <strong>Filter</strong>.
+        </p>
+      <% } else if (!notes || notes.length === 0) { %>
+        <p class="empty">
+          No notes uploaded yet for <strong><%= selectedSubject %></strong> /
+          <strong><%= selectedProfessor %></strong>.
+        </p>
+      <% } else { %>
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Uploaded by</th>
+              <th>Uploaded at</th>
+              <th>Average rating</th>
+              <th>Rate</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% notes.forEach(function(note) { %>
+              <tr>
+                <td><%= note.title %></td>
+                <td><%= note.uploader_email %></td>
+                <td>
+                  <%= note.uploaded_at
+                    ? new Date(note.uploaded_at).toLocaleString()
+                    : "" %>
+                </td>
+                <td class="rating-cell">
+                  <% if (note.avg_rating !== null && note.avg_rating !== undefined) { %>
+                    <%= note.avg_rating.toFixed(1) %> / 5
+                    (<%= note.rating_count %> votes)
+                  <% } else { %>
+                    No ratings yet
+                  <% } %>
+                </td>
+                <td class="rating-cell">
+                  <form class="rate-form" method="post" action="/rate">
+                    <input type="hidden" name="note_id" value="<%= note.id %>" />
+                    <input type="hidden" name="subject" value="<%= selectedSubject %>" />
+                    <input
+                      type="hidden"
+                      name="professor"
+                      value="<%= selectedProfessor %>"
+                    />
+                    <select name="rating">
+                      <% for (let r = 1; r <= 5; r++) { %>
+                        <option value="<%= r %>"><%= r %></option>
+                      <% } %>
+                    </select>
+                    <button type="submit">Rate</button>
+                  </form>
+                </td>
+                <td>
+                  <a href="/download/<%= note.id %>">Download</a>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      <% } %>
+    </div>
+  </body>
+</html>
